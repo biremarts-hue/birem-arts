@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birem Arts, calligraphie arabe contemporaine à Lyon</title>
+<meta name="claude:search" content="Maquette de site vitrine pour un peintre calligraphe arabe installé à Lyon. On y parcourt des tableaux originaux, des œuvres d'exposition expliquées, une offre de commandes sur mesure et d'ateliers, une foire aux questions et un formulaire de contact. Vert profond, or et gris galerie, œuvres présentées comme dans une galerie d'art.">
+<meta name="description" content="Mahmoud Birem peint à la main des tableaux de calligraphie arabe contemporaine à Lyon : œuvres originales signées de 200 à 500 €, commandes sur mesure et cours de calligraphie à l'IFCM Lyon.">
+<meta name="theme-color" content="#10241d">
+<meta property="og:title" content="Birem Arts, calligraphie arabe contemporaine à Lyon">
+<meta property="og:description" content="Tableaux originaux peints à la main, commandes sur mesure et ateliers de calligraphie arabe.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"#artiste","name":"Mahmoud Birem","alternateName":"Birem Arts","jobTitle":"Peintre calligraphe","knowsAbout":["Calligraphie arabe","Thuluth","Coufique"],"address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"},"email":"biremarts@gmail.com","telephone":"+33762207557","sameAs":["https://www.instagram.com/birem_arts/","https://www.tiktok.com/@biremarts","https://www.facebook.com/profile.php?id=100070073534369"]},
+{"@type":"WebSite","name":"Birem Arts","inLanguage":"fr-FR","author":{"@id":"#artiste"}}]}
+</script>
+<style>
+:root{color-scheme:light dark;
+--green:#10241d;--green2:#173329;--gold:#cfa851;--gold-ink:light-dark(#7a5b19,#d9b664);
+--bg:light-dark(#f6f5f2,#121815);--tile:light-dark(#e9e8e4,#1d2520);--paper:light-dark(#ffffff,#19201c);
+--ink:light-dark(#151b18,#ece8df);--mute:light-dark(#5a625c,#a6ada5);--line:light-dark(#cfccc4,#33403a);
+--serif:"Marcellus",Georgia,serif;--sans:"Jost",system-ui,sans-serif;--ar:"Reem Kufi","Noto Kufi Arabic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;touch-action:manipulation}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.ar{font-family:var(--ar);direction:rtl}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--gold);color:#14201a;padding:10px 16px}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--gold);background:var(--gold);color:#14201a;font:500 16px var(--sans);text-decoration:none;cursor:pointer;border-radius:0;transition:background-color .2s,color .2s}
+.btn:hover{background:#e2bf6a}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:#cfa85122}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.dark:hover{background:var(--green)}
+.todo{display:inline-block;font-size:13px;line-height:1.4;padding:1px 8px;border-radius:20px;background:light-dark(#f3e3b8,#4a3c16);color:light-dark(#5c4510,#f3dfa6);vertical-align:middle}
+.preview{background:#f3e3b8;color:#3e2f0a;font-size:14px;text-align:center;padding:8px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#efe9da}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;font-family:var(--serif);font-size:22px}
+.logo .ar{color:var(--gold);font-size:20px}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{text-decoration:none;font-size:15px;padding:12px;opacity:.85}
+.menu a:hover{opacity:1;color:var(--gold)}
+.menu .cta{border:1px solid #cfa85188;margin-left:8px;color:var(--gold);opacity:1}
+.menu .cta:hover{background:#cfa85122}
+@media(max-width:900px){
+ header .wrap{flex-wrap:wrap;gap:0;padding-bottom:4px}
+ .menu{margin:0 -12px;width:calc(100% + 24px);overflow-x:auto;scrollbar-width:none}
+ .menu a{flex:none;font-size:14px;padding:10px 12px}
+ .menu .cta{margin-left:0}
+}
+
+/* hero */
+.hero{background:var(--green);color:#efe9da}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(32px,5vw,64px) clamp(48px,7vw,96px)}
+.eyebrow{color:var(--gold);font-size:16px;margin-bottom:20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.eyebrow .ar{font-size:24px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:24px}
+.hero p{color:#cfd6cf;font-size:18px;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero figure{margin:0;justify-self:center}
+.hero figure img{max-height:calc(100vh - 150px);width:auto;box-shadow:0 40px 80px -30px #000c}
+.hero figcaption{font-size:14px;color:#a9b5ab;margin-top:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}.hero figure img{max-height:62vh}}
+
+/* proof */
+.proof{background:var(--green2);color:#e8e2d3}
+.proof ul{list-style:none;margin:0;padding:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 36px}
+.proof li{font-size:15px;line-height:1.45;color:#c4cdc5}
+.proof b{font-weight:500;color:var(--gold);display:block;font-size:16px;margin-bottom:2px}
+
+section{padding-block:clamp(64px,9vw,128px)}
+.head{margin-bottom:clamp(32px,4vw,56px);display:grid;gap:12px}
+.head .ar{color:var(--gold-ink);font-size:26px}
+.head p{color:var(--mute);margin:0}
+
+/* works */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:48px 24px}
+.work{all:unset;cursor:pointer;display:block}
+.work .pic{background:var(--tile);aspect-ratio:4/5;display:grid;place-items:center;padding:8%;transition:background-color .3s}
+.work .pic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #0003)}
+.work:hover .pic{background:light-dark(#dfddd7,#253029)}
+.work:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.work h3{margin-top:16px;font-size:19px}
+.work .meta{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:15px;margin-top:4px}
+.work .price{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:36px}
+
+/* dialog */
+dialog{border:0;padding:0;max-width:min(1040px,94vw);width:100%;background:var(--paper);color:var(--ink);border-radius:0;overscroll-behavior:contain}
+dialog::backdrop{background:#0b1410d9}
+.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dlg .img{background:var(--tile);display:grid;place-items:center;padding:24px}
+.dlg .img img{max-height:76vh;object-fit:contain}
+.dlg .txt{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:6px}
+.dlg h3{font-size:clamp(26px,3vw,34px)}
+.dlg .ar{color:var(--gold-ink);font-size:22px}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px;margin:14px 0 22px;padding-top:16px;border-top:1px solid var(--line)}
+.dlg dt{color:var(--mute)}
+.dlg dd{margin:0}
+.dlg .price{font-family:var(--serif);font-size:30px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.dlg .nav{display:flex;gap:8px;margin-top:auto;padding-top:22px}
+.ib{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;border-radius:0}
+.ib:hover{border-color:var(--ink)}
+.close{position:absolute;top:10px;right:10px;background:var(--paper)}
+@media(max-width:720px){.dlg{grid-template-columns:1fr}.dlg .img img{max-height:48vh}}
+
+/* expo */
+.expo{background:var(--green);color:#efe9da}
+.expo .head .ar{color:var(--gold)}
+.expo .head p{color:#b9c3ba}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:40px;border-top:1px solid #ffffff1a}
+.story:nth-child(even) figure{order:2}
+.story figure{margin:0}
+.story img{width:100%;max-height:600px;object-fit:contain}
+.story h3{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.story .src{color:var(--gold);font-size:15px;margin-bottom:16px}
+.story p{color:#d3d9d2}
+@media(max-width:760px){.story{grid-template-columns:1fr}.story:nth-child(even) figure{order:0}}
+
+/* commission */
+.offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.offer figure{margin:0}
+.steps{list-style:none;padding:0;margin:28px 0 32px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:28px;color:var(--gold-ink);line-height:1}
+.steps b{font-weight:500;display:block}
+.steps span{color:var(--mute);font-size:16px}
+.workshops{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.workshops article{background:var(--paper);padding:28px;border-top:2px solid var(--gold)}
+.workshops h3{margin-bottom:10px}
+.workshops p{color:var(--mute);font-size:16px;margin:0}
+.wide{width:100%;margin-top:clamp(48px,6vw,80px);aspect-ratio:2.2;object-fit:cover}
+@media(max-width:820px){.offer{grid-template-columns:1fr}}
+
+/* parcours */
+.bio{background:var(--paper)}
+.bio .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.bio img{width:100%;filter:grayscale(1)}
+.bio blockquote{margin:40px 0 0;padding:0;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.3;max-width:30ch}
+.bio cite{display:block;font:15px var(--sans);color:var(--mute);margin-top:10px;font-style:normal}
+@media(max-width:720px){.bio .wrap{grid-template-columns:1fr}.bio img{max-width:260px}}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-family:var(--serif);font-size:20px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font:400 26px var(--sans);color:var(--gold-ink)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin:0 0 20px}
+@media(max-width:820px){.faq .wrap{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--green);color:#efe9da}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.contact .ar{color:var(--gold);font-size:26px}
+.contact address{font-style:normal;display:grid;gap:14px;margin-top:28px;color:#d3d9d2}
+.contact address a{text-decoration:none;border-bottom:1px solid #ffffff33}
+.contact address a:hover{border-color:var(--gold);color:var(--gold)}
+form{display:grid;gap:22px}
+label{display:grid;gap:4px;font-size:14px;color:#b9c3ba}
+input,select,textarea{font:16px var(--sans);color:#efe9da;background:transparent;border:0;border-bottom:1px solid #ffffff40;border-radius:0;padding:10px 0;min-height:44px}
+select{background-color:var(--green);color:#efe9da}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-bottom:2px solid var(--gold)}
+textarea{min-height:120px;resize:vertical}
+.err{color:#f2b8a8;font-size:14px;min-height:0}
+[aria-invalid=true]{border-bottom-color:#f2b8a8}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.sent{border-left:2px solid var(--gold);padding:12px 16px;font-size:15px;color:#d3d9d2}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{background:#0b1a15;color:#9faba1;font-size:15px;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .ar{color:var(--gold);font-size:22px}
+footer nav{display:flex;flex-wrap:wrap}
+footer nav a{padding:10px 12px;text-decoration:none}
+footer nav a:hover{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="preview">Aperçu de travail. Les mentions <span class="todo">à confirmer</span> sont des suppositions à valider par Birem.</div>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" translate="no"><span>Birem Arts</span><span class="ar" lang="ar">بيرم</span></a>
+  <nav class="menu" aria-label="Navigation principale">
+   <a href="#nouveautes">Nouveautés</a><a href="#oeuvres">Œuvres</a><a href="#exposition">Exposition</a><a href="#sur-mesure">Sur mesure</a><a href="#parcours">Parcours</a><a href="#questions">Questions</a><a class="cta" href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0" id="contenu" tabindex="-1">
+ <div class="wrap">
+  <div>
+   <div class="eyebrow"><span>Peintre calligraphe à Lyon</span><span class="ar" lang="ar">الخطّ العربي بريشة فنّان</span></div>
+   <h1>Calligraphie arabe contemporaine, peinte à la main à Lyon</h1>
+   <p>Mahmoud Birem écrit des versets, des poèmes et des noms, puis leur donne la forme d'un cheval, d'un lion ou d'un cercle de lumière. Chaque tableau est un original, signé de sa main.</p>
+   <div class="ctas">
+    <a class="btn" href="#oeuvres">Voir les œuvres à vendre</a>
+    <a class="btn ghost" href="#sur-mesure">Commander une œuvre sur mesure</a>
+   </div>
+  </div>
+  <figure>
+   <img src="img/hero-cheval.jpg" width="814" height="1200" fetchpriority="high" alt="Tableau de Mahmoud Birem : un cheval cabré entièrement écrit en lettres d'or sur un fond bleu outremer.">
+   <figcaption>Cheval cabré, nuit bleue. Lettres d'or sur bleu outremer.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<div class="proof">
+ <ul class="wrap" aria-label="En bref">
+  <li><b>Exposé à l'IFCM Lyon</b>Exposition personnelle en 2024 à l'Institut français de civilisation musulmane.</li>
+  <li><b>Formateur en calligraphie</b>Il enseigne la calligraphie arabe à l'IFCM.</li>
+  <li><b>Originaux signés, de 200 à 500 €</b>Pièces uniques, jamais des reproductions.</li>
+  <li><b>Réponse de l'artiste lui-même</b>Pour une œuvre, une commande ou un atelier.</li>
+ </ul>
+</div>
+
+<section id="nouveautes" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="head"><div class="ar" lang="ar">جديد</div><h2>Nouvelles œuvres</h2><p>Les toiles les plus récentes de l'atelier. Prix et disponibilité sur demande.</p></div>
+  <div class="grid" id="grid-new"></div>
+  <p class="note">Titres provisoires donnés d'après les photos <span class="todo">à confirmer</span></p>
+ </div>
+</section>
+
+<section id="oeuvres">
+ <div class="wrap">
+  <div class="head"><div class="ar" lang="ar">الأعمال</div><h2>Œuvres disponibles</h2><p>10 tableaux originaux, de 200 à 500 €. Touchez une œuvre pour lire son histoire et la demander.</p></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Descriptions rédigées d'après les photos, à relire par Birem. Techniques et dimensions <span class="todo">à confirmer</span></p>
+ </div>
+</section>
+
+<section class="expo" id="exposition">
+ <div class="wrap">
+  <div class="head"><div class="ar" lang="ar">معرض</div><h2>Œuvres racontées</h2><p>Six toiles présentées à l'IFCM Lyon en 2024, et le texte qui les a fait naître.</p></div>
+  <div id="stories"></div>
+ </div>
+</section>
+
+<section id="sur-mesure">
+ <div class="wrap">
+  <div class="offer">
+   <div>
+    <div class="head" style="margin-bottom:0"><div class="ar" lang="ar">بالطلب</div><h2>Une œuvre écrite pour vous</h2></div>
+    <p style="margin-top:22px">Un prénom, un verset, une parole qui compte pour votre famille ou votre entreprise. Mahmoud Birem le compose et le peint à la main, dans le style d'écriture et les couleurs de votre choix. Pour un mariage, une naissance, un salon ou un hall d'accueil.</p>
+    <ol class="steps">
+     <li><div><b>Vous racontez votre idée</b><span>Le texte, la pièce où l'œuvre sera accrochée, vos couleurs, votre budget.</span></div></li>
+     <li><div><b>Vous validez une esquisse</b><span>Composition et style d'écriture (thuluth, coufique, diwani…) avant que la peinture commence.</span></div></li>
+     <li><div><b>L'œuvre est peinte à la main</b><span>Délai indicatif de 3 à 6 semaines <span class="todo">à confirmer</span></span></div></li>
+     <li><div><b>Vous la recevez, signée</b><span>Envoi protégé ou remise en main propre à Lyon <span class="todo">à confirmer</span></span></div></li>
+    </ol>
+    <a class="btn dark" href="#contact" data-subject="Commande sur mesure">Parler de mon projet</a>
+   </div>
+   <figure><img src="img/atelier-or.jpg" width="960" height="1200" loading="lazy" alt="Mahmoud Birem traçant au pinceau fin des lettres dorées sur une toile noire, dans son atelier."></figure>
+  </div>
+  <img class="wide" src="img/atelier-cours.jpg" width="1200" height="540" loading="lazy" alt="Mahmoud Birem à une table de cours, devant ses tableaux de chevaux et de calligraphie.">
+  <div class="workshops">
+   <article><h3>Cours à l'IFCM Lyon</h3><p>Mahmoud Birem forme des élèves à la calligraphie arabe à l'Institut français de civilisation musulmane. Calendrier et inscriptions auprès de l'institut <span class="todo">lien à ajouter</span></p></article>
+   <article><h3>Ateliers d'initiation</h3><p>Une séance pour découvrir le calame, l'encre et les premières lettres, en petit groupe. Pour particuliers, associations ou écoles <span class="todo">offre à confirmer</span></p></article>
+   <article><h3>Événements et entreprises</h3><p>Démonstration en direct, prénoms calligraphiés pour vos invités, atelier d'équipe. Sur devis <span class="todo">offre à confirmer</span></p></article>
+  </div>
+ </div>
+</section>
+
+<section class="bio" id="parcours">
+ <div class="wrap">
+  <img src="img/portrait.jpg" width="612" height="612" loading="lazy" alt="Portrait en noir et blanc de Mahmoud Birem.">
+  <div>
+   <div class="head" style="margin-bottom:24px"><div class="ar" lang="ar">المسيرة</div><h2>Mahmoud Birem</h2></div>
+   <p>Il découvre le dessin et la calligraphie enfant, auprès de son père, qui le confie très tôt à des maîtres reconnus. Il passe par les Beaux-Arts, puis par une école d'arts appliqués et de design.</p>
+   <p>Pendant des années, il met sa créativité au service du design et de la publicité, sans jamais quitter la calligraphie arabe. Aujourd'hui responsable de communication, il peint à Lyon et forme des élèves à l'IFCM.</p>
+   <p>Son travail tient la rigueur des styles classiques, thuluth et coufique, et l'ouvre à des sujets d'aujourd'hui : Marianne, le lion de Lyon, la liberté.</p>
+   <blockquote>« La vraie beauté est un rayon qui jaillit des profondeurs sacrées de l'âme. »<cite>Djalâl ad-Dîn Rûmî</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="questions">
+ <div class="wrap">
+  <div class="head"><div class="ar" lang="ar">أسئلة</div><h2>Vos questions</h2><p>Ce qu'on demande le plus souvent avant d'acheter une œuvre.</p></div>
+  <div>
+   <details><summary>Est-ce une peinture originale ?</summary><p>Oui. Chaque tableau est peint à la main par Mahmoud Birem et signé. Il n'en existe qu'un exemplaire.</p></details>
+   <details><summary>Puis-je voir l'œuvre avant de l'acheter ?</summary><p>Vous pouvez demander des photos supplémentaires ou une vidéo. Une visite à Lyon sur rendez-vous est possible <span class="todo">à confirmer</span></p></details>
+   <details><summary>Comment se passent le paiement et la livraison ?</summary><p>Vous écrivez pour réserver l'œuvre, l'artiste vous répond avec les modalités. Envoi protégé ou remise en main propre à Lyon <span class="todo">à confirmer</span></p></details>
+   <details><summary>Que veulent dire les textes peints ?</summary><p>Chaque fiche explique le verset, le hadith ou la parole écrite sur la toile. Vous pouvez aussi demander une traduction complète à l'artiste.</p></details>
+   <details><summary>Combien coûte une œuvre sur mesure ?</summary><p>Le prix dépend du format et de la complexité. Les tableaux disponibles vont de 200 à 500 € et donnent un ordre d'idée. Le devis est gratuit <span class="todo">à confirmer</span></p></details>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div>
+   <div class="ar" lang="ar">تواصل</div>
+   <h2 style="margin-top:12px">Écrire à l'artiste</h2>
+   <p style="margin-top:22px;color:#c4cdc5">Une œuvre vous plaît, vous avez une idée de commande ou vous cherchez un atelier ? Mahmoud Birem vous répond lui-même.</p>
+   <address>
+    <span>Lyon</span>
+    <a href="mailto:biremarts@gmail.com" translate="no">biremarts@gmail.com</a>
+    <a href="tel:+33762207557">07&nbsp;62&nbsp;20&nbsp;75&nbsp;57</a>
+    <span><a href="https://www.instagram.com/birem_arts/">Instagram</a>, <a href="https://www.tiktok.com/@biremarts">TikTok</a>, <a href="https://www.facebook.com/profile.php?id=100070073534369">Facebook</a></span>
+   </address>
+  </div>
+  <form id="form" novalidate>
+   <div class="row">
+    <label>Nom<input id="f-nom" name="nom" autocomplete="name" required aria-describedby="e-nom"><span class="err" id="e-nom" aria-live="polite"></span></label>
+    <label>E-mail<input id="f-mail" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="e-mail"><span class="err" id="e-mail" aria-live="polite"></span></label>
+   </div>
+   <label>Votre demande
+    <select name="objet" id="objet">
+     <option>Acheter une œuvre</option><option>Commande sur mesure</option><option>Atelier ou cours</option><option>Autre question</option>
+    </select>
+   </label>
+   <label>Message<textarea name="message" id="msg" autocomplete="off" placeholder="Votre idée, l'œuvre qui vous intéresse, vos questions…"></textarea></label>
+   <div><button class="btn" type="submit">Envoyer le message</button></div>
+   <div id="sent" class="sent" role="status" aria-live="polite" hidden>Aperçu : sur le vrai site, ce message arrivera dans la boîte mail de Birem. Rien n'a été envoyé.</div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span><span class="ar" lang="ar">بيرم للفنون</span>&nbsp; <span translate="no">Birem Arts</span>, Lyon</span>
+  <nav aria-label="Pied de page"><a href="#oeuvres">Œuvres</a><a href="#sur-mesure">Sur mesure</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <button class="ib close" id="x" aria-label="Fermer">×</button>
+ <div class="dlg">
+  <div class="img"><img id="di" alt=""></div>
+  <div class="txt">
+   <div class="ar" lang="ar" id="dar"></div>
+   <h3 id="dt"></h3>
+   <p id="dd" style="margin-top:10px"></p>
+   <dl>
+    <dt>Technique</dt><dd>Acrylique sur toile <span class="todo">à confirmer</span></dd>
+    <dt>Dimensions</dt><dd><span class="todo">à confirmer</span></dd>
+    <dt>Encadrement</dt><dd id="dfr"></dd>
+    <dt>Pièce</dt><dd>Original unique, signé</dd>
+   </dl>
+   <div class="price" id="dp"></div>
+   <a class="btn dark" href="#contact" id="dask">Demander cette œuvre</a>
+   <div class="nav"><button class="ib" id="prev" aria-label="Œuvre précédente">‹</button><button class="ib" id="next" aria-label="Œuvre suivante">›</button></div>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+const works=[
+ {id:'alaq',t:"Sourate Al-‘Alaq",ar:'سورة العلق',p:500,w:672,h:1013,fr:'Cadre doré mouluré',d:"Les premiers versets révélés, « Iqra’ », Lis. Des anneaux de lettres violettes et dorées gravitent autour d'un panneau central, comme une parole qui rayonne."},
+ {id:'palestine',t:'Palestine, terre bénie',ar:'فلسطين، الأرض المباركة',p:450,w:864,h:978,fr:'Cadre doré mouluré',d:"La carte de la Palestine, au motif du keffieh, enveloppée de vagues de calligraphie dorée sur fond sombre."},
+ {id:'cheval',t:'Cheval en calligraphie',ar:'الخيل',p:350,w:864,h:1015,fr:'Cadre bois foncé',d:"Un cheval cabré dont la crinière et le corps sont entièrement écrits en lettres d'or, sur un vert profond."},
+ {id:'lion',t:'Le Lion de Lyon',ar:'أسد ليون',p:350,w:864,h:1008,fr:'Cadre bois foncé',d:"L'emblème de la ville, dressé, composé de lettres noires sur un fond doré. Un hommage de l'artiste à Lyon."},
+ {id:'seul',t:'Seul',ar:'وحيد',p:350,w:832,h:998,fr:'Cadre doré mouluré',d:"Un loup hurle sous une lune de lettres argentées. Son corps et le rocher sont faits d'écriture dorée."},
+ {id:'connaissance',t:'Le verset de la connaissance',ar:'آية العلم',p:350,w:672,h:1092,fr:'Cadre blanc',d:"Sur un fond terre cuite, de larges arcs de calligraphie blanche et noire se croisent autour d'un verset sur le savoir."},
+ {id:'maoudatin',t:'Al-Mu‘awwidhatayn, coufique ancien',ar:'المعوذتان',p:350,w:864,h:959,fr:'Cadre doré',d:"Les deux sourates protectrices, Al-Falaq et An-Nas, construites en coufique géométrique, or sur noir."},
+ {id:'soul',t:'Soul',ar:'روح',p:300,w:672,h:1053,fr:'Cadre bois foncé',d:"Une forme organique, entre graine et cœur, tissée de lettres dorées sur un fond vert. Au centre, un point noir comme un regard."},
+ {id:'liberte',t:'Liberté',ar:'حرية',p:250,w:936,h:823,fr:'Cadre doré',d:"Un champ dense de lettres dorées, une bande de bleu nuit, des oiseaux posés sur un fil. L'un d'eux s'envole."},
+ {id:'falaq',t:'Sourate Al-Falaq, coufique hijazi',ar:'سورة الفلق',p:200,w:864,h:905,fr:'Cadre doré',d:"La sourate de l'aube, écrite dans le coufique des premiers manuscrits, encre sombre sur fond clair."}
+];
+const fresh=[
+ {id:'n-cheval-bleu',t:'Cheval cabré, nuit bleue',ar:'الخيل',w:900,h:1200,fr:'Cadre doré fin',d:"Un cheval dressé, tout en lettres d'or, sur un bleu outremer profond. Photographié lors de son accrochage en galerie."},
+ {id:'n-allah',t:'Le Nom',ar:'الله',w:904,h:891,fr:'Cadre doré',d:"Le nom de Dieu en or au centre, entouré d'anneaux d'écriture blanche et dorée sur un bleu de nuit étoilée."},
+ {id:'n-arbre-vert',t:"L'arbre et le cercle",ar:'الشجرة',w:923,h:1018,fr:'Caisse américaine noire',d:"Un anneau de calligraphie dorée s'ouvre comme un croissant autour d'un cœur vert. Sur son bord pousse un arbre d'or."},
+ {id:'n-basmala',t:'Basmala, bleu et or',ar:'بسم الله الرحمن الرحيم',w:1113,h:1200,fr:'Sans cadre sur la photo',d:"Sur fond blanc, des cercles bleus et dorés rayonnent autour de la basmala. Aux quatre coins, des ornements bleus inspirés de l'enluminure."},
+ {id:'n-muhammad',t:'Muhammad ﷺ',ar:'محمد',w:1080,h:969,fr:'Cadre doré mouluré',d:"Le nom du Prophète au centre, dans un médaillon d'or, entouré d'anneaux d'écriture argentée et dorée."},
+ {id:'n-keffieh',t:'Palestine, keffieh',ar:'فلسطين',w:951,h:1200,fr:'Sans cadre sur la photo',d:"La carte de la Palestine aux motifs du keffieh, prise dans un anneau d'écriture jaune d'or et blanche, sur fond noir."},
+ {id:'n-arbre-brun',t:'Arbre de lettres',ar:'شجرة الحروف',w:650,h:1200,fr:'Sans cadre sur la photo',d:"Sur un fond brun cuivré, un tronc fin s'élève et se déploie en cercles de calligraphie dorée."},
+ {id:'n-cercle-blanc',t:'Cercle de cuivre',ar:'دائرة',w:900,h:1200,fr:'Sans cadre sur la photo',d:"Des anneaux d'écriture cuivrée et dorée sur une toile blanche, encadrés d'une frise de calligraphie."},
+ {id:'n-fleurs',t:'Jardin de lettres',ar:'حديقة الحروف',w:1200,h:827,fr:'Sans cadre sur la photo',d:"Une phrase en grandes lettres bleu nuit, rehaussées de couleurs pastel, dans une guirlande de fleurs roses sur fond nacré."}
+];
+const stories=[
+ {img:'expo1',w:1098,h:1100,t:'An-Nour, la lumière',ar:'النور',src:'Sourate An-Nour, verset 35. Acrylique, style thuluth.',d:"Le célèbre verset de la Lumière, « Dieu est la lumière des cieux et de la terre », déployé en cercles qui s'élargissent comme un halo."},
+ {img:'expo2',w:1000,h:1000,t:'La bonne parole',ar:'الكلمة الطيبة',src:'Sourate Ibrahim, verset 24. Acrylique.',d:"Le Coran compare la bonne parole à un arbre aux racines fermes et aux branches dans le ciel. La toile en fait un palmier dont le tronc est écriture."},
+ {img:'expo3',w:1100,h:809,t:'Marianne',ar:'ماريان',src:'Calligraphie aux couleurs nationales.',d:"Le profil de Marianne, symbole de la République, se dessine dans les mots Liberté, Égalité, Fraternité, tissés en calligraphie bleu, blanc, rouge."},
+ {img:'expo4',w:782,h:1100,t:'Le serment',ar:'ن والقلم',src:'Sourate Al-Qalam, verset 1.',d:"« Nûn. Par le calame et ce qu'ils écrivent. » Dieu prête serment par le calame : l'un des plus beaux hommages coraniques rendus aux calligraphes."},
+ {img:'expo5',w:814,h:1100,t:'Marie',ar:'مريم',src:'Sourate Maryam, versets 16 à 19.',d:"La Vierge Marie et Jésus, paix sur eux, entourés de deux rayons de calligraphie qui racontent l'annonce faite à Marie."},
+ {img:'expo6',w:819,h:1100,t:'Beauté et grandeur',ar:'الخيل معقود في نواصيها الخير',src:'Hadith du Prophète Muhammad.',d:"« Le bien est attaché au toupet des chevaux jusqu'au Jour de la Résurrection. » Un cheval cabré, tout en lettres d'or, sur un ciel bleu nuit."}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const eur=n=>n==null?'Prix sur demande':fmt.format(n);
+const sets={n:fresh,w:works};
+const card=(w,i,set)=>`<button class="work" data-set="${set}" data-i="${i}" aria-haspopup="dialog"><div class="pic"><img src="img/${w.id}.jpg" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.t)} : ${esc(w.d)}"></div><h3>${esc(w.t)}</h3><div class="meta"><span>${set==='n'?'Nouveau':'Original signé'}</span><span class="price">${eur(w.p)}</span></div></button>`;
+const $=id=>document.getElementById(id);
+$('grid').innerHTML=works.map((w,i)=>card(w,i,'w')).join('');
+$('grid-new').innerHTML=fresh.map((w,i)=>card(w,i,'n')).join('');
+$('stories').innerHTML=stories.map(s=>`<article class="story"><figure><img src="img/${s.img}.jpg" width="${s.w}" height="${s.h}" loading="lazy" alt="${esc(s.t)}"></figure><div><div class="ar" lang="ar" style="color:var(--gold);font-size:24px;margin-bottom:8px">${esc(s.ar)}</div><h3>${esc(s.t)}</h3><div class="src">${esc(s.src)}</div><p>${esc(s.d)}</p></div></article>`).join('');
+const dlg=$('dlg');let cur={set:'w',i:0};
+const show=()=>{const w=sets[cur.set][cur.i];
+ $('di').src=`img/${w.id}.jpg`;$('di').alt=`${w.t} : ${w.d}`;$('dt').textContent=w.t;$('dar').textContent=w.ar;$('dd').textContent=w.d;$('dfr').textContent=w.fr+' (visible sur la photo)';$('dp').textContent=eur(w.p);$('dask').dataset.work=w.t};
+const step=d=>{const l=sets[cur.set].length;cur.i=(cur.i+d+l)%l;show()};
+const openWork=e=>{const b=e.target.closest('.work');if(!b)return;cur={set:b.dataset.set,i:+b.dataset.i};show();dlg.showModal()};
+$('grid').addEventListener('click',openWork);$('grid-new').addEventListener('click',openWork);
+$('x').addEventListener('click',()=>dlg.close());
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('dask').addEventListener('click',()=>{dlg.close();$('objet').value='Acheter une œuvre';$('msg').value=`Bonjour, l'œuvre « ${$('dask').dataset.work} » m'intéresse. Est-elle disponible, et à quel prix ?`});
+document.querySelectorAll('[data-subject]').forEach(a=>a.addEventListener('click',()=>{$('objet').value=a.dataset.subject}));
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const checks=[[$('f-nom'),$('e-nom'),v=>v.trim()?'':'Indiquez votre nom pour que l\'artiste sache à qui répondre.'],[$('f-mail'),$('e-mail'),v=>/^\S+@\S+\.\S+$/.test(v)?'':'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.']];
+ let first=null;for(const[i,m,f]of checks){const msg=f(i.value);m.textContent=msg;i.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=i}
+ if(first){first.focus();return}
+ $('sent').hidden=false});
+}
+</script>
+</body>
+</html>
