@@ -121,6 +121,18 @@ section{padding-block:clamp(64px,9vw,128px)}
 .btn.line{background:transparent;border-color:var(--ink);color:var(--ink)}
 .btn.line:hover{background:var(--ink);color:var(--bg)}
 
+.avis{background:var(--paper);padding-block:clamp(56px,8vw,104px)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,3vw,40px)}
+.quote{margin:0;display:flex;flex-direction:column;gap:14px;border-top:2px solid var(--gold);padding-top:22px}
+.quote blockquote{margin:0}
+.quote blockquote p{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0}
+.quote figcaption b{display:block;font-weight:500}
+.quote figcaption span{color:var(--mute);font-size:15px}
+.quotes .quote details{border:0}
+.quotes .quote summary{font:14px var(--sans);color:var(--gold-ink);padding:6px 0}
+.quote summary::after{content:none}
+.quote .ar{font-size:18px;line-height:1.8;color:var(--mute)}
+
 /* dialog */
 dialog{border:0;padding:0;max-width:min(1040px,94vw);width:100%;background:var(--paper);color:var(--ink);border-radius:0;overscroll-behavior:contain}
 dialog::backdrop{background:#0b1410d9}
@@ -233,7 +245,7 @@ footer nav a:hover{color:var(--gold)}
  <div class="wrap">
   <a class="logo" href="#top" translate="no"><span>Birem Arts</span><span class="ar" lang="ar">بيرم</span></a>
   <nav class="menu" aria-label="Navigation principale">
-   <a href="#oeuvres">Œuvres</a><a href="#exposition">Exposition</a><a href="#sur-mesure">Sur mesure</a><a href="#parcours">Parcours</a><a href="#questions">Questions</a><a class="cta" href="#contact">Contact</a>
+   <a href="#oeuvres">Œuvres</a><a href="#exposition">Exposition</a><a href="#sur-mesure">Sur mesure</a><a href="#parcours">Parcours</a><a href="#avis">Avis</a><a href="#questions">Questions</a><a class="cta" href="#contact">Contact</a>
   </nav>
  </div>
 </header>
@@ -277,6 +289,17 @@ footer nav a:hover{color:var(--gold)}
   <p class="fnote" id="fnote" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
   <div class="band"><p>Une œuvre vous plaît, ou vous en imaginez une autre ?</p><div class="ctas"><a class="btn dark" href="#contact">Écrire à l'artiste</a><a class="btn line" id="wa-band" href="https://wa.me/33762207557?text=Bonjour%2C%20je%20viens%20de%20votre%20site%20Birem%20Arts.">Écrire sur WhatsApp</a></div></div>
+ </div>
+</section>
+
+<section class="avis" id="avis">
+ <div class="wrap">
+  <div class="head"><div class="ar" lang="ar">قالوا عنه</div><h2>Ils en parlent</h2><p>Témoignages de personnes qui ont acheté, commandé ou découvert ses tableaux. Traduits de l'arabe.</p></div>
+  <div class="quotes">
+   <figure class="quote"><blockquote><p>« Les tableaux de M. Birem sont plus que magnifiques, parce qu'ils unissent la beauté de la forme et celle du sens. Aussi longtemps qu'on les regarde, on a l'impression de les voir pour la première fois. J'ai acheté le tableau du lion parce que ce symbole est cher à une personne qui compte pour moi : ce cadeau a eu un très bel effet sur notre relation. »</p></blockquote><figcaption><b>Kablan S.</b><span>A offert « Le Lion de Lyon »</span></figcaption><details><summary>Lire le texte original en arabe</summary><p class="ar" lang="ar">لوحات السيد بيرم أكثر من رائعة لأنها تجمع بين جمال الشكل والمضمون، ومهما أطلت النظر أمامها يتهيأ لك أنك دائما تراها لأول مرة، لذلك اشتريت لوحة الأسد لأن هذا الرمز عزيز على شخص يهمني، فكانت الهدية لها أثر إيجابي كبير على علاقتنا.</p></details></figure>
+   <figure class="quote"><blockquote><p>« Je cherchais de quoi décorer mon salon et j'hésitais, jusqu'à ce que je découvre les tableaux de M. Birem. J'ai été d'autant plus heureuse qu'il a réalisé pour moi le tableau que je voulais, avec la phrase et la sagesse que j'avais choisies. Merci, je lui suis reconnaissante. »</p></blockquote><figcaption><b>Meryem N.</b><span>Commande sur mesure pour son salon</span></figcaption><details><summary>Lire le texte original en arabe</summary><p class="ar" lang="ar">كنت أبحث عن شيء أزين به صالتي وكنت مترددة إلى أن وقفت على لوحات السيد بيرم الأكثر من جميلة، وأسعدني أكثر لأنه أنجز لي اللوحة التي أريد بالعبارة والحكمة التي أريد. شكرا، أنا ممتنة.</p></details></figure>
+   <figure class="quote"><blockquote><p>« Je ne sais pas par où commencer pour parler du travail de l'artiste Birem. Ses tableaux plaisent au premier regard, et quand on l'entend expliquer les symboles qu'ils contiennent, on comprend la portée du message de son art. J'ai hâte de découvrir ses prochains tableaux et projets. Bonne réussite à toi, l'artiste ! »</p></blockquote><figcaption><b>Mezine K.</b><span>Amateur de ses œuvres</span></figcaption><details><summary>Lire le texte original en arabe</summary><p class="ar" lang="ar">لا أعلم من أين أبدأ لأتكلم عن إنجازات الأستاذ الفنان بيرم: تعجبك لوحاته، وعندما تسمعه يشرحها لك وللرموز التي تحتويها تفهم البعد الرسالي للفن الذي يقدمه. أنا في شوق لرؤية المزيد من لوحاته ومشاريعه الفنية القادمة. كل التوفيق لك يا فنان.</p></details></figure>
+  </div>
  </div>
 </section>
 
@@ -357,6 +380,7 @@ footer nav a:hover{color:var(--gold)}
    </address>
   </div>
   <form id="form" novalidate>
+   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
    <div class="row">
     <label>Nom<input id="f-nom" name="nom" autocomplete="name" required aria-describedby="e-nom"><span class="err" id="e-nom" aria-live="polite"></span></label>
     <label>E-mail<input id="f-mail" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="e-mail"><span class="err" id="e-mail" aria-live="polite"></span></label>
@@ -368,7 +392,7 @@ footer nav a:hover{color:var(--gold)}
    </label>
    <label>Message<textarea name="message" id="msg" autocomplete="off" placeholder="Votre idée, l'œuvre qui vous intéresse, vos questions…"></textarea></label>
    <div><button class="btn" type="submit">Envoyer le message</button></div>
-   <div id="sent" class="sent" role="status" aria-live="polite" hidden>Aperçu : sur le vrai site, ce message arrivera dans la boîte mail de Birem. Rien n'a été envoyé.</div>
+   <div id="sent" class="sent" role="status" aria-live="polite" hidden></div>
   </form>
  </div>
 </section>
@@ -492,7 +516,14 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const checks=[[$('f-nom'),$('e-nom'),v=>v.trim()?'':'Indiquez votre nom pour que l\'artiste sache à qui répondre.'],[$('f-mail'),$('e-mail'),v=>/^\S+@\S+\.\S+$/.test(v)?'':'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.']];
  let first=null;for(const[i,m,f]of checks){const msg=f(i.value);m.textContent=msg;i.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=i}
  if(first){first.focus();return}
- $('sent').hidden=false});
+ const btn=e.target.querySelector('[type=submit]'),out=$('sent'),fd=new FormData(e.target);
+ if(fd.get('_honey'))return;
+ btn.disabled=true;btn.textContent='Envoi…';
+ const data={nom:fd.get('nom'),email:fd.get('email'),objet:fd.get('objet'),message:fd.get('message'),_subject:'Site Birem Arts : '+fd.get('objet'),_replyto:fd.get('email'),_template:'table'};
+ fetch('https://formsubmit.co/ajax/biremarts@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+ .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;out.textContent="Message envoyé. Mahmoud Birem vous répondra par e-mail.";e.target.reset()})
+ .catch(()=>{out.textContent="L'envoi n'a pas abouti. Écrivez directement à biremarts@gmail.com ou sur WhatsApp au 07 62 20 75 57."})
+ .finally(()=>{out.hidden=false;btn.disabled=false;btn.textContent='Envoyer le message'})});
 }
 </script>
 </body>
