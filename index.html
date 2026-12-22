@@ -133,6 +133,15 @@ section{padding-block:clamp(64px,9vw,128px)}
 .quote summary::after{content:none}
 .quote .ar{font-size:18px;line-height:1.8;color:var(--mute)}
 
+.review{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.review h3{font-size:26px;margin-bottom:12px}
+.review p{color:var(--mute)}
+.review label{color:var(--mute)}
+.review input,.review textarea{color:var(--ink);border-bottom-color:var(--line)}
+.review .err{color:light-dark(#a3341c,#f2b8a8)}
+.rsent{border-left:2px solid var(--gold);padding:12px 16px;font-size:15px}
+@media(max-width:820px){.review{grid-template-columns:1fr}}
+
 /* dialog */
 dialog{border:0;padding:0;max-width:min(1040px,94vw);width:100%;background:var(--paper);color:var(--ink);border-radius:0;overscroll-behavior:contain}
 dialog::backdrop{background:#0b1410d9}
@@ -299,6 +308,19 @@ footer nav a:hover{color:var(--gold)}
    <figure class="quote"><blockquote><p>« Les tableaux de M. Birem sont plus que magnifiques, parce qu'ils unissent la beauté de la forme et celle du sens. Aussi longtemps qu'on les regarde, on a l'impression de les voir pour la première fois. J'ai acheté le tableau du lion parce que ce symbole est cher à une personne qui compte pour moi : ce cadeau a eu un très bel effet sur notre relation. »</p></blockquote><figcaption><b>Kablan S.</b><span>A offert « Le Lion de Lyon »</span></figcaption></figure>
    <figure class="quote"><blockquote><p>« Je cherchais de quoi décorer mon salon et j'hésitais, jusqu'à ce que je découvre les tableaux de M. Birem. J'ai été d'autant plus heureuse qu'il a réalisé pour moi le tableau que je voulais, avec la phrase et la sagesse que j'avais choisies. Merci, je lui suis reconnaissante. »</p></blockquote><figcaption><b>Meryem N.</b><span>Commande sur mesure pour son salon</span></figcaption></figure>
    <figure class="quote"><blockquote><p>« Je ne sais pas par où commencer pour parler du travail de l'artiste Birem. Ses tableaux plaisent au premier regard, et quand on l'entend expliquer les symboles qu'ils contiennent, on comprend la portée du message de son art. J'ai hâte de découvrir ses prochains tableaux et projets. Bonne réussite à toi, l'artiste ! »</p></blockquote><figcaption><b>Mezine K.</b><span>Amateur de ses œuvres</span></figcaption></figure>
+  </div>
+  <div class="review">
+   <div><h3>Laisser votre avis</h3><p>Vous avez un tableau de Mahmoud Birem, suivi un atelier ou vu ses œuvres ? Votre avis est relu par l'artiste avant d'être publié ici, avec le nom que vous indiquez. Pour corriger votre avis, renvoyez simplement le formulaire.</p></div>
+   <form id="rform" novalidate>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="row">
+     <label>Nom affiché<input id="r-nom" name="nom" autocomplete="name" required placeholder="Par exemple : Sarah B." aria-describedby="re-nom"><span class="err" id="re-nom" aria-live="polite"></span></label>
+     <label>E-mail (non publié)<input id="r-mail" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="re-mail"><span class="err" id="re-mail" aria-live="polite"></span></label>
+    </div>
+    <label>Votre avis<textarea id="r-txt" name="avis" required aria-describedby="re-txt"></textarea><span class="err" id="re-txt" aria-live="polite"></span></label>
+    <div><button class="btn dark" type="submit">Envoyer mon avis</button></div>
+    <div id="rsent" class="rsent" role="status" aria-live="polite" hidden></div>
+   </form>
   </div>
  </div>
 </section>
@@ -512,6 +534,16 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='A
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('dask').addEventListener('click',()=>{dlg.close();$('objet').value='Acheter une œuvre';$('msg').value=`Bonjour, l'œuvre « ${$('dask').dataset.work} » m'intéresse. Est-elle disponible, et à quel prix ?`});
 document.querySelectorAll('[data-subject]').forEach(a=>a.addEventListener('click',()=>{$('objet').value=a.dataset.subject}));
+$('rform').addEventListener('submit',e=>{e.preventDefault();
+ const chk=[[$('r-nom'),$('re-nom'),v=>v.trim()?'':'Indiquez le nom à afficher sous votre avis.'],[$('r-mail'),$('re-mail'),v=>/^\S+@\S+\.\S+$/.test(v)?'':'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.'],[$('r-txt'),$('re-txt'),v=>v.trim().length>=10?'':'Écrivez votre avis en quelques mots.']];
+ let first=null;for(const[i,m,f]of chk){const msg=f(i.value);m.textContent=msg;i.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=i}
+ if(first){first.focus();return}
+ const fd=new FormData(e.target);if(fd.get('_honey'))return;
+ const btn=e.target.querySelector('[type=submit]'),out=$('rsent');btn.disabled=true;btn.textContent='Envoi…';
+ fetch('https://formsubmit.co/ajax/biremarts@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({type:'Avis à publier',nom:fd.get('nom'),email:fd.get('email'),avis:fd.get('avis'),_subject:'Site Birem Arts : nouvel avis à valider',_replyto:fd.get('email'),_template:'table'})})
+ .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;out.textContent="Merci ! Votre avis a été envoyé. Il sera publié après relecture par l'artiste.";e.target.reset()})
+ .catch(()=>{out.textContent="L'envoi n'a pas abouti. Vous pouvez envoyer votre avis à biremarts@gmail.com."})
+ .finally(()=>{out.hidden=false;btn.disabled=false;btn.textContent='Envoyer mon avis'})});
 $('form').addEventListener('submit',e=>{e.preventDefault();
  const checks=[[$('f-nom'),$('e-nom'),v=>v.trim()?'':'Indiquez votre nom pour que l\'artiste sache à qui répondre.'],[$('f-mail'),$('e-mail'),v=>/^\S+@\S+\.\S+$/.test(v)?'':'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.']];
  let first=null;for(const[i,m,f]of checks){const msg=f(i.value);m.textContent=msg;i.setAttribute('aria-invalid',msg?'true':'false');if(msg&&!first)first=i}
