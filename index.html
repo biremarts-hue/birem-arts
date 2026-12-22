@@ -540,7 +540,7 @@ $('rform').addEventListener('submit',e=>{e.preventDefault();
  if(first){first.focus();return}
  const fd=new FormData(e.target);if(fd.get('_honey'))return;
  const btn=e.target.querySelector('[type=submit]'),out=$('rsent');btn.disabled=true;btn.textContent='Envoi…';
- fetch('https://formsubmit.co/ajax/biremarts@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({type:'Avis à publier',nom:fd.get('nom'),email:fd.get('email'),avis:fd.get('avis'),_subject:'Site Birem Arts : nouvel avis à valider',_replyto:fd.get('email'),_template:'table'})})
+ fetch('https://formsubmit.co/ajax/2b1892d8406f3aad486cd2cf05182127',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({type:'Avis à publier',nom:fd.get('nom'),email:fd.get('email'),avis:fd.get('avis'),_subject:'Site Birem Arts : nouvel avis à valider',_replyto:fd.get('email'),_template:'table'})})
  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;out.textContent="Merci ! Votre avis a été envoyé. Il sera publié après relecture par l'artiste.";e.target.reset()})
  .catch(()=>{out.textContent="L'envoi n'a pas abouti. Vous pouvez envoyer votre avis à biremarts@gmail.com."})
  .finally(()=>{out.hidden=false;btn.disabled=false;btn.textContent='Envoyer mon avis'})});
@@ -552,7 +552,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  if(fd.get('_honey'))return;
  btn.disabled=true;btn.textContent='Envoi…';
  const data={nom:fd.get('nom'),email:fd.get('email'),objet:fd.get('objet'),message:fd.get('message'),_subject:'Site Birem Arts : '+fd.get('objet'),_replyto:fd.get('email'),_template:'table'};
- fetch('https://formsubmit.co/ajax/biremarts@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+ fetch('https://formsubmit.co/ajax/2b1892d8406f3aad486cd2cf05182127',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;out.textContent="Message envoyé. Mahmoud Birem vous répondra par e-mail.";e.target.reset()})
  .catch(()=>{out.textContent="L'envoi n'a pas abouti. Écrivez directement à biremarts@gmail.com ou sur WhatsApp au 07 62 20 75 57."})
  .finally(()=>{out.hidden=false;btn.disabled=false;btn.textContent='Envoyer le message'})});
