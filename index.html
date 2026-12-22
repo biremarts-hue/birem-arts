@@ -270,7 +270,7 @@ footer nav a:hover{color:var(--gold)}
    </div>
   </div>
   <figure>
-   <img src="img/hero-cheval.jpg" width="814" height="1200" fetchpriority="high" alt="Tableau de Mahmoud Birem : un cheval cabré entièrement écrit en lettres d'or sur un fond bleu outremer.">
+   <img src="img/hero-cheval-640.webp" srcset="img/hero-cheval-640.webp 640w, img/hero-cheval.webp 814w" sizes="(max-width:800px) 92vw, 45vw" width="814" height="1200" fetchpriority="high" alt="Tableau de Mahmoud Birem : un cheval cabré entièrement écrit en lettres d'or sur un fond bleu outremer.">
    <figcaption>Cheval béni. Lettres d'or sur bleu outremer.</figcaption>
   </figure>
  </div>
@@ -339,7 +339,7 @@ footer nav a:hover{color:var(--gold)}
     </ol>
     <a class="btn dark" href="#contact" data-subject="Commande sur mesure">Parler de mon projet</a>
    </div>
-   <figure><img src="img/atelier-or.jpg" width="960" height="1200" loading="lazy" alt="Mahmoud Birem traçant au pinceau fin des lettres dorées sur une toile noire, dans son atelier."></figure>
+   <figure><img src="img/atelier-or-640.webp" srcset="img/atelier-or-640.webp 640w, img/atelier-or.webp 960w" sizes="(max-width:800px) 92vw, 40vw" width="960" height="1200" loading="lazy" alt="Mahmoud Birem traçant au pinceau fin des lettres dorées sur une toile noire, dans son atelier."></figure>
   </div>
   <div class="striphead"><div><div class="ar" lang="ar">الورشة</div><h2>En atelier</h2><p>Cours et ateliers d'initiation : enfants, adultes, familles. On apprend à tailler et tenir le calame, puis à tracer les premières lettres.</p></div><div class="stripnav"><button class="ib" data-strip="s1" data-d="-1" aria-label="Photos précédentes">‹</button><button class="ib" data-strip="s1" data-d="1" aria-label="Photos suivantes">›</button></div></div>
   <div class="strip" id="s1" tabindex="0" aria-label="Photos des ateliers"></div>
@@ -356,7 +356,7 @@ footer nav a:hover{color:var(--gold)}
 
 <section class="bio" id="parcours">
  <div class="wrap">
-  <img src="img/portrait.jpg" width="612" height="612" loading="lazy" alt="Portrait en noir et blanc de Mahmoud Birem.">
+  <img src="img/portrait.webp" width="612" height="612" loading="lazy" alt="Portrait en noir et blanc de Mahmoud Birem.">
   <div>
    <div class="head" style="margin-bottom:24px"><div class="ar" lang="ar">المسيرة</div><h2>Mahmoud Birem</h2></div>
    <p>Il découvre le dessin et la calligraphie enfant, auprès de son père, qui le confie très tôt à des maîtres reconnus. Il passe par les Beaux-Arts, puis par une école d'arts appliqués et de design.</p>
@@ -507,16 +507,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const eur=n=>n==null?'Prix sur demande':fmt.format(n);
 const all=[...fresh.map(w=>({...w,nw:1})),...works,...gallery];const sets={a:all};
-const card=(w,i,set)=>`<button class="work" data-set="${set}" data-i="${i}" aria-haspopup="dialog"><div class="pic"><img src="img/${w.id}.jpg" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.t)} : ${esc(w.d)}"></div><h3>${esc(w.t)}</h3><div class="meta"><span>${w.cm?'Exemple de commande':w.nw?'Nouveau':'Original signé'}</span><span class="price">${w.cm?'Sur mesure':eur(w.p)}</span></div><div class="sm">${w.cm?'Personnalisable à votre texte':'Aussi en plus petit format'}</div></button>`;
+const card=(w,i,set)=>`<button class="work" data-set="${set}" data-i="${i}" aria-haspopup="dialog"><div class="pic"><img src="img/${w.id}-640.webp" srcset="img/${w.id}-640.webp 640w, img/${w.id}.webp ${w.w}w" sizes="(max-width:600px) 92vw, 360px" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.t)} : ${esc(w.d)}"></div><h3>${esc(w.t)}</h3><div class="meta"><span>${w.cm?'Exemple de commande':w.nw?'Nouveau':'Original signé'}</span><span class="price">${w.cm?'Sur mesure':eur(w.p)}</span></div><div class="sm">${w.cm?'Personnalisable à votre texte':'Aussi en plus petit format'}</div></button>`;
 const $=id=>document.getElementById(id);
 $('grid').innerHTML=all.map((w,i)=>card(w,i,'a')).join('');
-const strip=a=>a.map(([f,w,h,c])=>`<figure><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const strip=a=>a.map(([f,w,h,c])=>`<figure><img src="img/${f}-640.webp" srcset="img/${f}-640.webp 640w, img/${f}.webp ${w}w" sizes="(max-width:600px) 80vw, 420px" width="${w}" height="${h}" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 $('s1').innerHTML=strip(shots1);$('s2').innerHTML=strip(shots2);
 document.querySelectorAll('[data-strip]').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.strip);el.scrollBy({left:b.dataset.d*el.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
-$('stories').innerHTML=stories.map(s=>`<article class="story"><figure><img src="img/${s.img}.jpg" width="${s.w}" height="${s.h}" loading="lazy" alt="${esc(s.t)}"></figure><div><div class="ar" lang="ar" style="color:var(--gold);font-size:24px;margin-bottom:8px">${esc(s.ar)}</div><h3>${esc(s.t)}</h3><div class="src">${esc(s.src)}</div><p>${esc(s.d)}</p></div></article>`).join('');
+$('stories').innerHTML=stories.map(s=>`<article class="story"><figure><img src="img/${s.img}-640.webp" srcset="img/${s.img}-640.webp 640w, img/${s.img}.webp ${s.w}w" sizes="(max-width:800px) 92vw, 45vw" width="${s.w}" height="${s.h}" loading="lazy" alt="${esc(s.t)}"></figure><div><div class="ar" lang="ar" style="color:var(--gold);font-size:24px;margin-bottom:8px">${esc(s.ar)}</div><h3>${esc(s.t)}</h3><div class="src">${esc(s.src)}</div><p>${esc(s.d)}</p></div></article>`).join('');
 const dlg=$('dlg');let cur={set:'w',i:0};
 const show=()=>{const w=sets[cur.set][cur.i];
- $('di').src=`img/${w.id}.jpg`;$('di').alt=`${w.t} : ${w.d}`;$('dt').textContent=w.t;$('dar').textContent=w.ar;$('dd').textContent=w.d;$('dfr').textContent=w.fr+' (visible sur la photo)';$('dp').textContent=w.cm?'Sur mesure':eur(w.p);$('ddim').textContent=w.dim||'Sur demande';$('dask').textContent=w.cm?'Commander une œuvre comme celle-ci':'Demander cette œuvre';$('dask').dataset.work=w.t;$('dwa').href='https://wa.me/33762207557?text='+encodeURIComponent(`Bonjour, l'œuvre « ${w.t} » vue sur votre site m'intéresse. Est-elle disponible ?`)};
+ $('di').src=`img/${w.id}.webp`;$('di').alt=`${w.t} : ${w.d}`;$('dt').textContent=w.t;$('dar').textContent=w.ar;$('dd').textContent=w.d;$('dfr').textContent=w.fr+' (visible sur la photo)';$('dp').textContent=w.cm?'Sur mesure':eur(w.p);$('ddim').textContent=w.dim||'Sur demande';$('dask').textContent=w.cm?'Commander une œuvre comme celle-ci':'Demander cette œuvre';$('dask').dataset.work=w.t;$('dwa').href='https://wa.me/33762207557?text='+encodeURIComponent(`Bonjour, l'œuvre « ${w.t} » vue sur votre site m'intéresse. Est-elle disponible ?`)};
 const step=d=>{const l=sets[cur.set].length;cur.i=(cur.i+d+l)%l;show()};
 const openWork=e=>{const b=e.target.closest('.work');if(!b)return;cur={set:b.dataset.set,i:+b.dataset.i};show();dlg.showModal()};
 $('grid').addEventListener('click',openWork);
