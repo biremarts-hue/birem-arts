@@ -108,12 +108,6 @@ section{padding-block:clamp(64px,9vw,128px)}
 .work .price{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:14px;color:var(--mute);margin-top:36px}
 
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer;border-radius:0}
-.chip span{color:var(--mute);margin-left:4px;font-variant-numeric:tabular-nums}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chip[aria-pressed=true] span{color:inherit;opacity:.7}
 .fnote{color:var(--mute);font-size:15px;margin:0 0 28px;min-height:1.5em}
 .band{margin-top:clamp(48px,6vw,80px);padding:clamp(24px,4vw,40px);background:var(--tile);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .band p{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);margin:0;max-width:30ch}
@@ -282,7 +276,7 @@ footer nav a:hover{color:var(--gold)}
  <ul class="wrap" aria-label="En bref">
   <li><b>Exposé à l'IFCM Lyon</b>Exposition personnelle en 2024 à l'Institut français de civilisation musulmane.</li>
   <li><b>Formateur en calligraphie</b>Il enseigne la calligraphie arabe à l'IFCM.</li>
-  <li><b>Originaux signés, de 200 à 500 €</b>Pièces uniques, jamais des reproductions.</li>
+  <li><b>Originaux signés, à partir de 200 €</b>Pièces uniques, jamais des reproductions.</li>
   <li><b>Réponse de l'artiste lui-même</b>Pour une œuvre, une commande ou un atelier.</li>
  </ul>
 </div>
@@ -290,12 +284,7 @@ footer nav a:hover{color:var(--gold)}
 <section id="oeuvres">
  <div class="wrap">
   <div class="head"><div class="ar" lang="ar">الأعمال</div><h2>Les œuvres</h2><p>Tous les tableaux sont des originaux peints à la main. Touchez une œuvre pour lire son histoire et la demander.</p></div>
-  <div class="filters" role="group" aria-label="Choisir les œuvres à afficher">
-   <button class="chip" data-f="w" aria-pressed="true">À vendre <span>10</span></button>
-   <button class="chip" data-f="n" aria-pressed="false">Nouveautés <span>9</span></button>
-   <button class="chip" data-f="g" aria-pressed="false">Galerie <span>9</span></button>
-  </div>
-  <p class="fnote" id="fnote" aria-live="polite"></p>
+<p class="fnote">28 tableaux originaux, tous à vendre. Prix indiqué ou sur demande.</p>
   <div class="grid" id="grid"></div>
   <div class="band"><p>Une œuvre vous plaît, ou vous en imaginez une autre ?</p><div class="ctas"><a class="btn dark" href="#contact">Écrire à l'artiste</a><a class="btn line" id="wa-band" href="https://wa.me/33762207557?text=Bonjour%2C%20je%20viens%20de%20votre%20site%20Birem%20Arts.">Écrire sur WhatsApp</a></div></div>
  </div>
@@ -511,13 +500,10 @@ const stories=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const eur=n=>n==null?'Prix sur demande':fmt.format(n);
-const sets={n:fresh,w:works,g:gallery};
-const card=(w,i,set)=>`<button class="work" data-set="${set}" data-i="${i}" aria-haspopup="dialog"><div class="pic"><img src="img/${w.id}.jpg" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.t)} : ${esc(w.d)}"></div><h3>${esc(w.t)}</h3><div class="meta"><span>${set==='n'?'Nouveau':set==='g'?'Galerie':'Original signé'}</span><span class="price">${eur(w.p)}</span></div></button>`;
+const all=[...fresh.map(w=>({...w,nw:1})),...works,...gallery];const sets={a:all};
+const card=(w,i,set)=>`<button class="work" data-set="${set}" data-i="${i}" aria-haspopup="dialog"><div class="pic"><img src="img/${w.id}.jpg" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.t)} : ${esc(w.d)}"></div><h3>${esc(w.t)}</h3><div class="meta"><span>${w.nw?'Nouveau':'Original signé'}</span><span class="price">${eur(w.p)}</span></div></button>`;
 const $=id=>document.getElementById(id);
-const notes={w:'10 tableaux originaux, de 200 à 500 €.',n:"Les toiles les plus récentes de l'atelier. Prix et disponibilité sur demande.",g:"Des œuvres des années passées. Certaines sont peut-être encore disponibles : demandez."};
-const setF=f=>{$('grid').innerHTML=sets[f].map((w,i)=>card(w,i,f)).join('');$('fnote').textContent=notes[f];document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f))};
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>setF(c.dataset.f)));
-setF('w');
+$('grid').innerHTML=all.map((w,i)=>card(w,i,'a')).join('');
 const strip=a=>a.map(([f,w,h,c])=>`<figure><img src="img/${f}.jpg" width="${w}" height="${h}" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 $('s1').innerHTML=strip(shots1);$('s2').innerHTML=strip(shots2);
 document.querySelectorAll('[data-strip]').forEach(b=>b.addEventListener('click',()=>{const el=$(b.dataset.strip);el.scrollBy({left:b.dataset.d*el.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
