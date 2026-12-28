@@ -544,10 +544,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const eur=n=>n==null?'Prix sur demande':fmt.format(n);
 const all=[...fresh.map(w=>({...w,nw:1})),...works,...gallery];const sets={a:all};
-$('ytb').addEventListener('click',e=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/hXvhdhUk5bA?autoplay=1&start=45&rel=0';f.title="Sans le Coran… L'histoire de la calligraphie arabe";f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;e.currentTarget.replaceWith(f);f.focus()});
 
 const card=(w,i,set)=>`<button class="work" data-set="${set}" data-i="${i}" aria-haspopup="dialog"><div class="pic"><img src="img/${w.id}-640.webp" srcset="img/${w.id}-640.webp 640w, img/${w.id}.webp ${w.w}w" sizes="(max-width:600px) 92vw, 360px" width="${w.w}" height="${w.h}" loading="lazy" alt="${esc(w.t)} : ${esc(w.d)}"></div><h3>${esc(w.t)}</h3><div class="meta"><span>${w.cm?'Exemple de commande':w.nw?'Nouveau':'Original signé'}</span><span class="price">${w.cm?'Sur mesure':eur(w.p)}</span></div><div class="sm">${w.cm?'Personnalisable à votre texte':'Aussi en plus petit format'}</div></button>`;
 const $=id=>document.getElementById(id);
+$('ytb').addEventListener('click',e=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/hXvhdhUk5bA?autoplay=1&start=45&rel=0';f.title="Sans le Coran… L'histoire de la calligraphie arabe";f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;e.currentTarget.replaceWith(f);f.focus()});
 $('grid').innerHTML=all.map((w,i)=>card(w,i,'a')).join('');
 const strip=a=>a.map(([f,w,h,c])=>`<figure><img src="img/${f}-640.webp" srcset="img/${f}-640.webp 640w, img/${f}.webp ${w}w" sizes="(max-width:600px) 80vw, 420px" width="${w}" height="${h}" loading="lazy" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 $('s1').innerHTML=strip(shots1);$('s2').innerHTML=strip(shots2);
