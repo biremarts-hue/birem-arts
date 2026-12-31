@@ -96,14 +96,17 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
 
 section{padding-block:clamp(64px,9vw,128px)}
 .head{margin-bottom:clamp(32px,4vw,56px);display:grid;gap:12px}
-.head .ar{color:var(--gold-ink);font-size:26px}
+.head .ar{color:var(--gold-ink);font-size:clamp(30px,3vw,40px);line-height:1.2;justify-self:start;text-align:left}
 .head p{color:var(--mute);margin:0}
 
 /* works */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:48px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:56px 28px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:36px 14px}.work h3{font-size:16px!important}.work .meta{flex-direction:column;gap:0}}
 .work{all:unset;cursor:pointer;display:block}
-.work .pic{background:var(--tile);aspect-ratio:4/5;display:grid;place-items:center;padding:8%;transition:background-color .3s}
-.work .pic img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #0003)}
+.work .pic{background:var(--tile);aspect-ratio:4/5;position:relative;overflow:hidden;transition:background-color .3s}
+.work .pic img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 14px 20px #0004);transition:transform .5s ease}
+.work:hover .pic img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.work .pic img{transition:none}.work:hover .pic img{transform:none}}
 .work:hover .pic{background:light-dark(#dfddd7,#253029)}
 .work:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .work h3{margin-top:16px;font-size:19px}
@@ -139,7 +142,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .rsent{border-left:2px solid var(--gold);padding:12px 16px;font-size:15px}
 @media(max-width:820px){.review{grid-template-columns:1fr}}
 
-.work .sm{font-size:14px;color:var(--gold-ink);margin-top:2px}
+.work .sm{font-size:13px;color:var(--mute);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 .fnote b{font-weight:500;color:var(--ink)}
 .small{font-size:15px;color:var(--mute);margin:-6px 0 16px}
 
@@ -169,10 +172,10 @@ dialog::backdrop{background:#0b1410d9}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:40px;border-top:1px solid #ffffff1a}
 .story:nth-child(even) figure{order:2}
 .story figure{margin:0}
-.story img{width:100%;max-height:600px;object-fit:contain}
+.story img{width:100%;max-height:520px;object-fit:contain}
 .story h3{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
 .story .src{color:var(--gold);font-size:15px;margin-bottom:16px}
-.story p{color:#d3d9d2}
+.story p{color:#d3d9d2;font-size:18px;line-height:1.65;max-width:46ch}
 @media(max-width:760px){.story{grid-template-columns:1fr}.story:nth-child(even) figure{order:0}}
 
 /* commission */
@@ -218,14 +221,25 @@ dialog::backdrop{background:#0b1410d9}
 .events p{margin:0;color:var(--mute)}
 .events .flyer{display:block;width:180px;height:auto;margin-top:16px}
 @media (max-width:800px){.media-grid{grid-template-columns:1fr}}
-.bio{background:var(--paper)}
-.bio .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.bio img{width:100%;filter:grayscale(1)}
-.bio blockquote{margin:40px 0 0;padding:0;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.3;max-width:30ch}
-.bio cite{display:block;font:15px var(--sans);color:var(--mute);margin-top:10px;font-style:normal}
+.bio{background:var(--green);color:#efe9da}
+.bio .head .ar{color:var(--gold)}
+.bio h2{color:#f4efe2}
+.bio .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.bio-pic{margin:0;position:sticky;top:110px}
+.bio-pic img{width:100%;filter:grayscale(1) contrast(1.05);outline:1px solid #cfa85155;outline-offset:14px}
+.bio-pic figcaption{margin-top:26px;font-size:14px;color:#9fab9f}
+.bio-text>p{color:#d3d9d2;font-size:18px;line-height:1.7;max-width:62ch}
+.credo{margin:44px 0 0;padding:32px 0;border-block:1px solid #cfa85155;display:grid;gap:10px}
+.credo [lang=ar]{font-family:var(--ar);color:var(--gold);font-size:clamp(28px,3vw,38px);line-height:1.4;margin:0}
+.credo p:not([lang]){font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.3;color:#f4efe2;margin:0;max-width:28ch;text-wrap:balance}
+.credo span{font-size:14px;color:#9fab9f}
+.bio blockquote{margin:36px 0 0;padding:0;font-family:var(--serif);font-size:clamp(19px,1.9vw,22px);line-height:1.4;max-width:40ch;color:#d3d9d2}
+.bio cite{display:block;font:14px var(--sans);color:#9fab9f;margin-top:8px;font-style:normal}
+@media(max-width:820px){.bio .wrap{grid-template-columns:1fr}.bio-pic{position:static;max-width:320px}}
 @media(max-width:720px){.bio .wrap{grid-template-columns:1fr}.bio img{max-width:260px}}
 
 /* faq */
+.faq .head{align-content:start;position:sticky;top:110px;align-self:start}
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px)}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
@@ -239,7 +253,7 @@ details p{color:var(--mute);margin:0 0 20px}
 /* contact */
 .contact{background:var(--green);color:#efe9da}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
-.contact .ar{color:var(--gold);font-size:26px}
+.contact .ar{color:var(--gold);font-size:clamp(30px,3vw,40px);line-height:1.2;text-align:left}
 .contact address{font-style:normal;display:grid;gap:14px;margin-top:28px;color:#d3d9d2}
 .contact address a{text-decoration:none;border-bottom:1px solid #ffffff33}
 .contact address a:hover{border-color:var(--gold);color:var(--gold)}
@@ -379,12 +393,13 @@ footer nav a:hover{color:var(--gold)}
 
 <section class="bio" id="parcours">
  <div class="wrap">
-  <img src="img/portrait.webp" width="612" height="612" loading="lazy" alt="Portrait en noir et blanc de Mahmoud Birem.">
-  <div>
-   <div class="head" style="margin-bottom:24px"><div class="ar" lang="ar">المسيرة</div><h2>Mahmoud Birem</h2></div>
-   <p>Il découvre le dessin et la calligraphie enfant, auprès de son père, qui le confie très tôt à des maîtres reconnus. Il passe par les Beaux-Arts, puis par une école d'arts appliqués et de design.</p>
-   <p>Pendant des années, il met sa créativité au service du design et de la publicité, sans jamais quitter la calligraphie arabe. Aujourd'hui responsable de communication, il peint à Lyon et forme des élèves à l'IFCM.</p>
-   <p>Son travail tient la rigueur des styles classiques, thuluth et coufique, et l'ouvre à des sujets d'aujourd'hui : Marianne, le lion de Lyon, la liberté.</p>
+  <figure class="bio-pic"><img src="img/portrait.webp" width="612" height="612" loading="lazy" alt="Portrait en noir et blanc de Mahmoud Birem."><figcaption>Mahmoud Birem, peintre calligraphe à Lyon.</figcaption></figure>
+  <div class="bio-text">
+   <div class="head" style="margin-bottom:28px"><div class="ar" lang="ar">المسيرة</div><h2>Mahmoud Birem</h2></div>
+   <p>Il découvre son talent tout jeune, auprès de son père, qui lui transmet ses premières techniques du tracé, le goût de l'art et le sens de la beauté. Son père le confie ensuite à des maîtres de la calligraphie arabe, qui lui en apprennent les bases, avant qu'il ne poursuive auprès de calligraphes titulaires de l'ijâza, l'autorisation d'enseigner. Il pratique sans relâche depuis l'enfance, puis complète sa formation à l'École des beaux-arts et à l'Institut supérieur des arts appliqués.</p>
+   <p>Il travaille ensuite dans l'enseignement, la production artistique et la publicité, et met tout son talent au service du message de l'art. Au fil des années de design et de publicité, il invente de nouvelles techniques, en associe beaucoup d'autres et se forge un style bien à lui, qui réunit la couleur, la lettre, la forme et le message que porte chaque tableau.</p>
+   <p>Arrivé en France, il approfondit encore sa technique et travaille dans le design et l'enseignement artistique. Il anime régulièrement des ateliers et des cours à l'Institut français de civilisation musulmane de Lyon, et collabore avec de nombreuses associations et centres culturels.</p>
+   <div class="credo"><p lang="ar" dir="rtl">إضافة المعنى إلى المبنى الجميل</p><p>S'appuyer sur tout ce qui est beau, et donner du sens à la belle forme.</p><span>Sa démarche artistique</span></div>
    <blockquote>« La vraie beauté est un rayon qui jaillit des profondeurs sacrées de l'âme. »<cite>Djalâl ad-Dîn Rûmî</cite></blockquote>
   </div>
  </div>
